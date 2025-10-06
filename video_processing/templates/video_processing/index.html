@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NDTV Video Tool</title>
+    <link rel="stylesheet" href="{%  static 'style.css'  %}">
+    <link rel="icon" href="{% static 'video_processing/ndtv.ico' %}" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+    <header class="bg-black text-white p-4 mb-4 
+                   flex items-center justify-between w-full"> {# Changed to justify-between to space items #}
+        <div class="flex items-center"> {# Group logo and title #}
+            <img src="{% static 'video_processing/ndtvlogo22.svg' %}" class="h-12 w-24 mr-4" alt="NDTV Logo">
+        </div>
+        
+        {% if user.is_authenticated %}
+            <div class="flex items-center space-x-4">
+                <span class="text-lg">Hello, <span class="font-semibold">{{ user.username }}</span>!</span>
+                
+                <form action="{% url 'logout' %}" method="post" class="inline"> {# Use a form for POST request #}
+                    {% csrf_token %} {# Required for POST requests in Django #}
+                    <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-md transition duration-200">
+                        Logout
+                    </button>
+                </form>
+            </div>
+        {% endif %}
+    </header>
+    <div class="container">
+        <form method="post" enctype="multipart/form-data" class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4 w-2/3  mx-auto my-10">
+            {% csrf_token %}
+            <div class="mb-4">
+                <p class="text-center text-2xl"><b>Shopping Video processing</b></p>
+                <label class="container text-black text-sm font-bold mb-2 " for="id_excel_file">Upload Excel File</label>
+                {{ form.excel_file }}
+                {% if form.excel_file.errors %}
+                    <p class="text-red-500 text-xs italic">{{ form.excel_file.errors }}</p>
+                {% endif %}
+            </div>
+            <div class="mb-4">
+                <p class="mb-2"><b>Note:</b> Excel file must have columns <b>Creator Name</b> and <b>Video Link</b>. <a href="{% url 'sample_excel_file' %}" target="_blank" style="color:blue;">Sample File</a></p>
+            </div>
+            <div>
+                <button type="submit" class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded w-full 
+                transition ease-in-out duration-300 transform hover:scale-105">Process Videos</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

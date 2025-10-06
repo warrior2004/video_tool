@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Output</title>
+</head>
+<body>
+    {% if zip_target_path and zip_other_path %}
+        <p>Video processing complete. You can download the zip files below:</p>
+        <ul>
+            <li><a href="{{ zip_target_path }}">Download 1080x1920 videos zip</a></li>
+            <li><a href="{{ zip_other_path }}">Download other resolution videos zip</a></li>
+        </ul>
+    {% else %}
+        <p>Video processing failed. Please check the logs for errors.</p>
+    {% endif %}
+</body>
+</html>
